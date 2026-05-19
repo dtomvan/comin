@@ -72,6 +72,7 @@ in
           (lib.getExe package)
           + (lib.optionalString cfg.services.comin.debug " --debug ")
           + " run "
+          + "--debug"
           + "--config ${cominConfigYaml}";
         Restart = "always";
       };
