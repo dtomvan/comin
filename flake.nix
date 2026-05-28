@@ -57,6 +57,10 @@
           pkgs = nixpkgsFor."${system}";
           comin = self.packages."${system}".comin;
         };
+        e2e = nixpkgsFor."${system}".callPackage ./nix/nixos-test.nix {
+          inherit self;
+          comin = self.packages."${system}".comin;
+        };
       });
       nixosModules.comin = nixpkgs.lib.modules.importApply ./nix/module.nix { inherit self; };
       darwinModules.comin = nixpkgs.lib.modules.importApply ./nix/darwin-module.nix { inherit self; };
